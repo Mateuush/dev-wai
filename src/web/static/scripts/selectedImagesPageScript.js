@@ -1,6 +1,5 @@
 const idsOfSelectedImages = [];
 const imagesCheckboxes = document.querySelectorAll('.selectedImage');
-const deleteSelectedImagesBtn = document.querySelector('#deleteSelectedImagesBtn');
 imagesCheckboxes.forEach(img => {
     img.onchange = (e) => {
         const { id, checked } = e.target;
@@ -19,8 +18,11 @@ imagesCheckboxes.forEach(img => {
     }
 });
 
+const deleteSelectedImagesBtn = document.querySelector('#deleteSelectedImagesBtn');
 deleteSelectedImagesBtn.onclick = () => {
-
+    url.searchParams.set('imagesToDelete', idsOfSelectedImages.join('|'));
+    history.pushState({}, '', url);
+    window.location.reload();
 }
 
 const binBtn = document.querySelector('#bin-btn');
