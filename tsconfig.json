@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "rootDir": "./src/ts",
+    "outDir": "./src/web/static/scripts",
+    "module": "commonjs",
+    "target": "es6",
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": true,
+    "strict": true,
+    "esModuleInterop": false,
+  }
+}
