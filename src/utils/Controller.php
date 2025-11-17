@@ -7,11 +7,13 @@ class Controller {
     protected $data = [];
     protected $model;
 
-    protected function setView(string $viewName) {
+    protected function setView(string $viewName) 
+    {
         $this->viewName = $viewName;
     }
 
-    protected function renderView($viewName = null) {
+    protected function renderView($viewName = null) 
+    {
         if ($this->getUserId()) {
             $this->data['login'] = $_SESSION['login'] ?? 'login';
             $this->data['profileImg'] = $_SESSION['profile_img'] ?? 'profile_img';
@@ -19,12 +21,14 @@ class Controller {
         render($viewName ?? $this->viewName ?? 'not_found', $this->data);
     }
 
-    protected function showError(string $errorMsg) {
+    protected function showError(string $errorMsg) 
+    {
         $this->data['error'] = $errorMsg;
         $this->renderView();
     }
 
-    protected function wasNecessaryDataProvided(array $expectedData): bool {
+    protected function wasNecessaryDataProvided(array $expectedData): bool 
+    {
         $requestData = [];
 
         switch($_SERVER['REQUEST_METHOD']) {

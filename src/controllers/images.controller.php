@@ -32,7 +32,7 @@ class ImagesController extends Controller {
             $this->showError('Rozmiar zbyt duży');
         }
 
-        if (!$file->isTypeOk(['image/jpeg', 'image/png'])) {
+        if (!$file->isTypeOk($file->allowedTypes)) {
             $this->showError('Niedozwolony typ. Można tylko .jpg i .png');
         }
 
@@ -119,7 +119,19 @@ class ImagesController extends Controller {
         }
     }
 
+    private function handleQuantityChange() {
+        foreach ($_GET as $key => $value) {
+            if (str_starts_with($key, 'qc')) {
+                $k = substr($key, 3);
+                if (isset($_SESSION['selectedImages'][$k])) {
+                    $_SESSION['selectedImages'][$k] = $value;
+                }
+            }
+        }
+    }
+
     public function selectedImagesPage() {
+        $this->handleQuantityChange();
         $this->handleDeleteAllSelectedImages();
         $this->handleDeleteSelectedImages();
         $this->data['images'] = $this->model->getSelectedImages();

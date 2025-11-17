@@ -43,4 +43,5 @@ form > button:hover {
 
 #error {
     color: red;
+    font-weight: bold;
 }

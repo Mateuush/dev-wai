@@ -33,3 +33,30 @@ if (binBtn) {
         window.location.reload();
     }
 }
+
+let defaultQuantites = {};
+let currentQuantities = {};
+const selectedImagesContainer = document.querySelector('#selectedImagesContainer');
+const selectedImages = selectedImagesContainer.getElementsByTagName('div');
+Array.from(selectedImages).forEach(img => {
+    const {id} = img.querySelector('.selectedImage');
+    const numberField = img.querySelector('input[type=number]');
+    numberField.onchange = (e) => {
+        currentQuantities[id] = Number(e.target.value);
+    }
+    defaultQuantites[id] = Number(numberField.value);
+});
+currentQuantities = {...defaultQuantites};
+
+const saveChanges = document.querySelector('#saveChanges');
+saveChanges.onclick = () => {
+    let queryString = "";
+    for (const key of Object.keys(currentQuantities)) {
+        if (currentQuantities[key] != defaultQuantites[key]) {
+            url.searchParams.set(`qc_${key}`, currentQuantities[key]);
+        }
+    }
+
+    history.pushState({}, '', url);
+    window.location.reload();
+}

@@ -3,7 +3,7 @@
     $scripts = ['<script defer src="/static/scripts/selectedImagesPageScript.js"></script>'];
 ?>
 <main class="content">
-    <div>
+    <div id="selectedImagesContainer">
         <h2 style="margin-top: 10px">Zapamiętane zdjęcia</h2>
 
         <?php if (isset($info)): ?>
@@ -18,6 +18,7 @@
         ?>
     </div>
 
+    <button id="saveChanges">Zapisz zmiany</button>
     <button id="deleteSelectedImagesBtn" disabled>Usuń zaznaczone z zapamiętanych</button>
 
     <?php include_once 'components/binIcon.php'; ?>
