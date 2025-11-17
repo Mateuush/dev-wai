@@ -44,19 +44,25 @@ Array.from(selectedImages).forEach(img => {
     numberField.onchange = (e) => {
         currentQuantities[id] = Number(e.target.value);
     }
+
     defaultQuantites[id] = Number(numberField.value);
 });
 currentQuantities = {...defaultQuantites};
 
 const saveChanges = document.querySelector('#saveChanges');
 saveChanges.onclick = () => {
-    let queryString = "";
+
+    let changes = 0;
+
     for (const key of Object.keys(currentQuantities)) {
         if (currentQuantities[key] != defaultQuantites[key]) {
             url.searchParams.set(`qc_${key}`, currentQuantities[key]);
+            changes++;
         }
     }
 
-    history.pushState({}, '', url);
-    window.location.reload();
+    if (changes) {
+        history.pushState({}, '', url);
+        window.location.reload();
+    }
 }

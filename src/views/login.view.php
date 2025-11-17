@@ -17,7 +17,7 @@
       <input type="password" name="pass" id="pass" class="form-input" placeholder="Hasło" autocomplete="off">
       <button type="submit">Zaloguj się</button>
     </form>
-    <p>Nie masz jeszcze konta? <a href="/register">Zarejestruj się</a></p>
+    <p style="text-align: center;">Nie masz jeszcze konta? <a href="/register">Zarejestruj się</a></p>
   </div>
 <?php endif; ?>
 </main>

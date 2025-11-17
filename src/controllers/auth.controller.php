@@ -2,6 +2,7 @@
 
 require_once '../utils/Controller.php';
 require_once '../models/user.model.php';
+require_once '../utils/File.php';
 
 class AuthController extends Controller {
     public function __construct() {
@@ -61,6 +62,22 @@ class AuthController extends Controller {
         if ($this->model->isLoginOccupied($login)) {
             $this->showError('Login zajęty');
         }
+
+        $file = new File('image');
+
+        if (!$file->uploadSuccess()) {
+            $this->showError('Nie przesłano pliku');
+        }
+
+        if (!$file->isSizeOk(1)) {
+            $this->showError('Rozmiar zbyt duży');
+        }
+
+        if (!$file->isTypeOk($file->allowedTypes)) {
+            $this->showError('Niedozwolony typ. Można tylko .jpg i .png');
+        }
+
+        //! TODO miniaturka dla usera
 
         $insertResult = $this->model->createNewUser($email, $login, $pass);
         $userId = $insertResult->getInsertedId();
