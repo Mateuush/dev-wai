@@ -70,7 +70,7 @@ class File
         $image = null;
         $imageFunctionName = 'image';
 
-        $imagePath = $this->pathPrefix.$this->uploadPath; //! To nie musi być ścieżka
+        $imagePath = $this->pathPrefix.$this->uploadPath; //! To nie może być ścieżka
         $imageData = getimagesize($imagePath);
         $defaultWidth = $imageData[0];
         $defaultHeight = $imageData[1];
