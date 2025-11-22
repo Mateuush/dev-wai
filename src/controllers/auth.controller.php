@@ -37,6 +37,8 @@ class AuthController extends Controller {
             $this->showError('Nieprawidłowe dane');
         }
 
+        session_regenerate_id();
+
         $this->setUserId($userData['_id']);
         $_SESSION['login'] = $userData['login'];
         $this->data['success'] = true;
@@ -63,22 +65,6 @@ class AuthController extends Controller {
             $this->showError('Login zajęty');
         }
 
-        $file = new File('image');
-
-        if (!$file->uploadSuccess()) {
-            $this->showError('Nie przesłano pliku');
-        }
-
-        if (!$file->isSizeOk(1)) {
-            $this->showError('Rozmiar zbyt duży');
-        }
-
-        if (!$file->isTypeOk($file->allowedTypes)) {
-            $this->showError('Niedozwolony typ. Można tylko .jpg i .png');
-        }
-
-        //! TODO miniaturka dla usera
-
         $insertResult = $this->model->createNewUser($email, $login, $pass);
         $userId = $insertResult->getInsertedId();
         $this->setUserId($userId);
@@ -89,6 +75,8 @@ class AuthController extends Controller {
     }
 
     public function logout() {
+        setcookie('PHPSESSID', "", -1);
+        unset($_COOKIE);
         $this->removeSession();
         $this->redirectTo('/login');
     }
