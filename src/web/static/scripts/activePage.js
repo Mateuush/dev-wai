@@ -1,4 +1,3 @@
-"use strict";
 const navLinks = document.querySelector('.navbar');
 if (navLinks) {
     const links = Array.from(navLinks.getElementsByTagName('a'));
