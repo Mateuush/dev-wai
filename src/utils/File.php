@@ -1,10 +1,8 @@
 <?php
 
-const MEGABYTE_SIZE = 1024*1024;
+const MEGABYTE_SIZE = 1048576;
 const THUMBNAIL_WIDTH = 200;
 const THUMBNAIL_HEIGHT = 125;
-const JPG = 'image/jpeg';
-const PNG = 'image/png';
 
 class File
 {
@@ -16,8 +14,7 @@ class File
     private $uploadSuccess;
     private $pathPrefix = '../web';
     private $destinationPath;
-    private $mimeType;
-    public $allowedTypes = [PNG, JPG];
+    private  $mimeType;
 
     public function __construct(string $formFieldName)
     {
@@ -48,7 +45,8 @@ class File
 
     public function isTypeOk(array $allowedFileMimeTypes): bool
     {
-        $this->mimeType = getimagesize($this->tmpName)['mime'];
+        $imgData = getimagesize($this->tmpName);
+        $this->mimeType = $imgData['mime'];
         if (!in_array($this->mimeType, $allowedFileMimeTypes)) return false;
         return true;
     }
@@ -67,38 +65,46 @@ class File
 
     public function generateThumbnail(): bool
     {
+        list($defaultWidth, $defaultHeight) = getimagesize($this->pathPrefix.$this->uploadPath);
         $image = null;
+        $imageCreateFromFunctionName = 'imagecreatefrom';
         $imageFunctionName = 'image';
 
-        $imagePath = $this->pathPrefix.$this->uploadPath; //! To nie może być ścieżka
-        $imageData = getimagesize($imagePath);
-        $defaultWidth = $imageData[0];
-        $defaultHeight = $imageData[1];
-        $mimeType = $imageData['mime'];
-
-        switch ($mimeType) {
-            case JPG:
-                $image = imagecreatefromjpeg($imagePath);
+        switch ($this->mimeType) {
+            case 'image/jpeg':
+                $imageCreateFromFunctionName .= 'jpeg';
                 $imageFunctionName .= 'jpeg';
                 break;
-            case PNG:
-                $image = imagecreatefrompng($imagePath);
+            case 'image/png':
+                $imageCreateFromFunctionName .= 'png';
                 $imageFunctionName .= 'png';
                 break;
             default:
                 return false;
         }
 
-        $thumbnail = imagecreatetruecolor(THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT);
-        $success = imagecopyresampled($thumbnail, $image, 0, 0, 0, 0, THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT, $defaultWidth, $defaultHeight);
+        $image = $imageCreateFromFunctionName($this->pathPrefix.$this->uploadPath);
+
+        $thumbnail = imagecreatetruecolor($defaultWidth, $defaultHeight);
+
+        // TODO problem
+        $success = imagecopyresized(
+            $thumbnail,
+            $image,
+            0,
+            0,
+            0,
+            0,
+            THUMBNAIL_WIDTH,
+            THUMBNAIL_HEIGHT,
+            $defaultWidth,
+            $defaultHeight
+        );
 
         if(!$success) return false;
 
         $this->thumbnailUploadPath = $this->destinationPath.'thumbnail_'.uniqid().'.'.$this->extension;
         $imageFunctionName($thumbnail, $this->pathPrefix.$this->thumbnailUploadPath);
-
-        imagedestroy($image);
-        imagedestroy($thumbnail);
 
         return true;
     }

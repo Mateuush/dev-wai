@@ -25,17 +25,17 @@ aside > a:hover {
     font-weight: bold;
 }
 
-button {
+form > button {
     background-color: midnightblue;
     padding: 10px;
     border: 1px solid midnightblue;
     font-weight: bold;
     color: white;
     cursor: pointer;
-    transition: all .5s ease;
+    transition: background-color, border-color .5s ease;
 }
 
-button:hover {
+form > button:hover {
     background-color: white;
     color: midnightblue;
     border-color: midnightblue;
@@ -43,26 +43,4 @@ button:hover {
 
 #error {
     color: red;
-    font-weight: bold;
-}
-
-img {
-    border: 1px dashed midnightblue;
-}
-
-form {
-    width: 300px;
-}
-main.content-centered {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-form > label {
-    display: block;
-}
-
-form > input, form > label {
-    margin-bottom: 10px;
 }

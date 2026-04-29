@@ -18,7 +18,7 @@
 
             for($page = 1; $page <= $pagesTotal; $page++) {
                 if ($page == $currentPage) {
-                    echo '<a class="page-link page-link-active">'.$page.'</a>';
+                    echo '<a>'.$page.'</a>';
                 } else {
                     echo '<a class="page-link page-link-inactive" href="?page='.$page.'">'.$page.'</a>';
                 }

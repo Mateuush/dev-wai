@@ -6,11 +6,9 @@
 ?>
 
 <main class="content">
-  <h2 style="margin-top: 10px">Wyszukiwarka zdjęć</h2>
-  <div style="display: flex; justify-content: center">
-    <input type="text" id="search-input" class="form-input" placeholder="Wpisz tytuł lub jego fragment">
-  </div>
   <div>
+    <h2 style="margin-top: 10px">Wyszukiwarka zdjęć</h2>
+    <input type="text" id="search-input" class="form-input" placeholder="Wpisz tytuł lub jego fragment">
     <span id="loading">Ładowanie</span>
     <div id="search-results-container"></div>
   </div>

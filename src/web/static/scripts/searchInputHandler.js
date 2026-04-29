@@ -8,7 +8,7 @@ function searchInputHandler() {
 
     const xhr = new XMLHttpRequest();
     xhr.onreadystatechange = async function() {
-        if (this.readyState !== 4 || this.status !== 200) return;
+        if (this.readyState !== 3 || this.status !== 200) return; // TODO
 
         loadingMessage.style.display = 'none';
         searchResultsContainer.innerHTML = this.response || 'Brak rezultatów';

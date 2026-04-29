@@ -22,7 +22,7 @@
         </label>
       <button>Załóż konto</button>
     </form>
-    <p style="text-align: center;">Masz już konto? <a href="/login">Zaloguj się</a></p>
+    <p>Masz już konto? <a href="/login">Zaloguj się</a></p>
   </div>
 <?php endif; ?>
 </main>
